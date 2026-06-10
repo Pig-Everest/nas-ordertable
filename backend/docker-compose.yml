@@ -1,0 +1,36 @@
+version: "3.8"
+
+services:
+  ordertable-api:
+    build: .
+    container_name: ordertable-api
+    restart: unless-stopped
+    ports:
+      - "8080:8080"
+    volumes:
+      - ./data:/app/data
+    environment:
+      - SERVER_PORT=8080
+      - DB_PATH=/app/data/ordertable.db
+      - JWT_SECRET=${JWT_SECRET:-change-me-in-production-please}
+      - CORS_ORIGINS=*
+    healthcheck:
+      test: ["CMD", "wget", "--no-verbose", "--tries=1", "--spider", "http://localhost:8080/api/v1/sync/status || exit 1"]
+      interval: 30s
+      timeout: 10s
+      retries: 3
+      start_period: 10s
+
+  # Optional: Nginx for reverse proxy and static file serving (Flutter Web)
+  # ordertable-nginx:
+  #   image: nginx:alpine
+  #   container_name: ordertable-nginx
+  #   restart: unless-stopped
+  #   ports:
+  #     - "80:80"
+  #     - "443:443"
+  #   volumes:
+  #     - ./nginx.conf:/etc/nginx/nginx.conf:ro
+  #     - ./web:/usr/share/nginx/html:ro
+  #   depends_on:
+  #     - ordertable-api

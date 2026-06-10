@@ -1,0 +1,33 @@
+# Flutter
+app/.dart_tool/
+app/build/
+app/.packages
+app/.pub/
+app/pubspec.lock
+
+# Android
+app/android/.gradle/
+app/android/app/build/
+app/android/local.properties
+
+# Windows
+app/windows/flutter/
+app/windows/.vs/
+
+# Go
+backend/server
+backend/data/
+
+# IDE
+.idea/
+.vscode/
+*.swp
+*.swo
+
+# OS
+.DS_Store
+Thumbs.db
+backend/server.exe
+.env
+backend/bin/
+.claude/
